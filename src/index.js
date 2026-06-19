@@ -44,13 +44,12 @@ const PORT = process.env.PORT || 3000;
 // The fix: use process.env.CORS_ORIGIN to allow only the
 // specific deployed frontend URL.
 // ============================================================
-app.use(
-  cors({
-    origin: "*",
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-  })
-);
+app.use(cors({
+  origin: process.env.CORS_ORIGIN,
+  credentials: true,
+  methods: ["GET","POST","PUT","DELETE"],
+  allowedHeaders: ["Content-Type","Authorization"]
+}));
 
 app.use(express.json());
 
